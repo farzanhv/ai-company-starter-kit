@@ -1,0 +1,7 @@
+{
+  "name": "team-pulse",
+  "version": "0.1.0",
+  "author": { "name": "<Company>" },
+  "description": "Calm side pane that shows the agent team working, as abstract motion only. Read-only; shows roles, states and models, never task content.",
+  "types": "./types/index.d.ts"
+}
