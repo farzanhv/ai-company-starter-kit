@@ -41,6 +41,18 @@ export const modelLabel = (id: string): string => {
   return m[2] ? `${name} ${m[2]}${m[3] ? `.${m[3]}` : ''}` : name
 }
 
+const version = (label: string): number => {
+  const [major = 0, minor = 0] = (label.split(' ')[1] ?? '').split('.').map(Number)
+  return major * 100 + minor
+}
+
+/** A bare family (`Opus`) with the newest version any role ran on: an alias is the same model for every role. */
+export const newestSeen = (label: string, seen: Team['models']): string =>
+  Object.values(seen).reduce(
+    (best, l) => (l.startsWith(`${label} `) && version(l) > version(best) ? l : best),
+    label,
+  )
+
 /** The `model:` of an agent file's front matter; `inherit` or none is undefined. */
 export const fileModel = (text: string): string | undefined => {
   const front = /^---\r?\n([\s\S]*?)\r?\n---/.exec(text)?.[1]

@@ -12,6 +12,7 @@ import {
   isHanded,
   modelLabel,
   modelled,
+  newestSeen,
   project,
   pulsed,
   roleOfType,
@@ -84,7 +85,7 @@ const set = async ($: EngineInterface, fn: Fn) => {
 // can show its version ("Opus 5.5") and not just the family from its file.
 const SEEN = 'models'
 
-/** Idle labels: each agent file's model, with the version last seen for that family; one drawing for all. */
+/** Idle labels: each agent file's model, with the newest version seen for that family on any role; one drawing for all. */
 const loadModels = async ($: EngineInterface) => {
   const seen = ((await $.store.get(SEEN).catch(() => undefined)) ?? {}) as Team['models']
   const aliases = await Promise.all(
@@ -94,9 +95,7 @@ const loadModels = async ($: EngineInterface) => {
     AGENT_FILES.reduce((x, [, role], i) => {
       const alias = aliases[i]
       if (!alias) return x
-      const label = modelLabel(alias)
-      const last = seen[role]
-      return modelled(x, role, last?.startsWith(`${label} `) ? last : label)
+      return modelled(x, role, newestSeen(modelLabel(alias), seen))
     }, t),
   )
 }

@@ -9,6 +9,7 @@ import {
   fileModel,
   finished,
   modelLabel,
+  newestSeen,
   project,
   pulsed,
   settled,
@@ -85,6 +86,15 @@ test('model labels read real ids and agent files', async () => {
   expect(fileModel('---\nname: pm\nmodel: opus\n---\nbody model: x')).toBe('opus')
   expect(fileModel('---\nmodel: inherit\n---')).toBe(undefined)
   expect(fileModel('no front matter')).toBe(undefined)
+})
+
+test('an idle role shows the newest version any role of its family ran on', async () => {
+  const seen = { cto: 'Opus 5.5', designer: 'Opus 5.6', pm: 'Opus 5.5', developer: 'Sonnet 5.5' }
+  expect(newestSeen('Opus', seen)).toBe('Opus 5.6')
+  expect(newestSeen('Sonnet', seen)).toBe('Sonnet 5.5')
+  expect(newestSeen('Haiku', seen)).toBe('Haiku') // never seen: the family only
+  expect(newestSeen('Opus 5.5', seen)).toBe('Opus 5.5') // a pinned version stays as written
+  expect(newestSeen('Opus', { cto: 'Opus 5.9', pm: 'Opus 5.10' })).toBe('Opus 5.10')
 })
 
 test('tool calls and ticking time never make a new drawing', async ($, on) => {
@@ -390,8 +400,8 @@ test('the pillars drawing keeps its markup rules', async () => {
 
   // every role once: title, then label, model and (if any) token count, in that order
   const source = pillars(project(done, 9000))
-  expect(source.match(/<title>/g)?.length).toBe(11)
-  expect(source.match(/<text class="lbl"/g)?.length).toBe(11)
+  expect(source.match(/<title>/g)?.length).toBe(10)
+  expect(source.match(/<text class="lbl"/g)?.length).toBe(10)
   expect(source).toContain('<title>Developer · working · 12.3k</title>')
   expect(source).toContain('<title>CTO · idle</title>')
   expect(source.match(/<text class="tok"[^>]*>12\.3k<\/text>/g)?.length).toBe(1)
