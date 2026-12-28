@@ -204,7 +204,8 @@ CTO passes it; the CEO merges), git rules, the three lanes, and the token habits
 automatic fresh session, focused reading, tier per role). Then ask once about each optional helper and
 install only the ones the CEO accepts: right-to-left reply rule plus `hooks/rtl-display.mjs` (only if
 the chat language is written right to left), the daily scheduled error check (section 6 of the guide),
-and `hooks/long-chat-nudge.mjs`. Back up `settings.json` before changing it and tell the CEO.
+`hooks/long-chat-nudge.mjs`, and a daily scheduled wrap-up check (yesterday's work: unfinished,
+waiting for the CEO, unpushed or without a pull request). Back up `settings.json` before changing it and tell the CEO.
 
 ### Step 6 — Prove it works
 
@@ -601,6 +602,12 @@ arc (scene, problem, belief, turn, the customer wins, one bold line), three leng
 invented numbers, testimonials and names never. A generic example sits in this kit:
 `skills/story-copy/SKILL.md`. Copy the folder to `.claude/skills/story-copy/`, edit the
 lines marked SET BELOW, list it under the marketing and design roles, and start a new chat.
+
+Optional: an outside skill pack for short social posts (hooks, short video scripts,
+captions, calls to action). Before adding one, check the licence, read every file, copy a
+fixed version into `.claude/skills/`, remove advertising, and put your own rules on top in
+a short `SKILL.md`: no invented numbers or stories, platform figures count as unverified,
+drafts only. (Added 2026-12-25.)
 
 Optional, for the Claude Code desktop app when the CEO turns on mods: a calm "team pane"
 that shows the agent team working as abstract motion (a floor of blocks where a working
